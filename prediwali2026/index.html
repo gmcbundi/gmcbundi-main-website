@@ -37,14 +37,14 @@
 </head>
 <body class="bg-gray-50 text-gray-900">
 
-    <!-- Navigation (Preserved from Reference) -->
+    <!-- Navigation -->
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
                 <div class="flex items-center space-x-4">
                     <img src="https://raw.githubusercontent.com/kanishk2007dev/GMC-n-hssj/main/file_000000003f1c720792a6d2acb3624341%20(1).png" 
                          alt="BMSA Logo" 
-                         class="h-14 w-auto object-contain"
+                         class="h-14 w-auto object-contain rounded-lg"
                          onerror="this.src='https://placehold.co/60x60/1e3a8a/ffffff?text=BMSA'">
                     <div>
                         <h1 class="text-lg font-bold text-blue-900 leading-tight">BMSA</h1>
@@ -109,42 +109,8 @@
             </p>
         </div>
 
-        <!-- Photo Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            
-            <!-- Generate Image Cards -->
-            <script>
-                const photoUrls = [
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_200316%20(1).heic",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_234215.jpg",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_211212.heic",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_211200.heic",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210814.heic",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210802.jpg",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210741%20(1).heic",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210814.jpg",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_201133.jpg",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_195801.heic",
-                    "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_195438.heic"
-                ];
-
-                photoUrls.forEach((url, index) => {
-                    document.write(`
-                        <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden cursor-pointer shadow-sm border border-gray-100 aspect-square" onclick="openModal(${index})">
-                            <div class="absolute inset-0 bg-gray-200 animate-pulse -z-10"></div>
-                            <img src="${url}" 
-                                 alt="Diwali Celebration Photo ${index + 1}" 
-                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                 loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
-                                <span class="text-white text-sm font-medium bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm">Click to expand</span>
-                            </div>
-                        </div>
-                    `);
-                });
-            </script>
-
-        </div>
+        <!-- Photo Grid Container (Populated dynamically via JavaScript) -->
+        <div id="photo-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
 
         <!-- Google Photos CTA -->
         <div class="mt-16 text-center bg-orange-50 p-8 rounded-3xl border border-orange-100 shadow-sm">
@@ -162,24 +128,26 @@
     <!-- Lightbox Modal -->
     <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden flex-col items-center justify-center opacity-0 transition-opacity duration-300">
         
-        <!-- Controls -->
-        <button onclick="closeModal()" class="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors z-50">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        <!-- Close Button -->
+        <button onclick="closeModal()" aria-label="Close modal" class="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
 
-        <button onclick="prevImage(event)" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        <!-- Previous Button -->
+        <button onclick="prevImage(event)" aria-label="Previous photo" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
         </button>
 
-        <button onclick="nextImage(event)" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        <!-- Next Button -->
+        <button onclick="nextImage(event)" aria-label="Next photo" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
         </button>
 
         <!-- Image Container -->
         <div class="relative w-full h-full flex items-center justify-center p-4 md:p-12" onclick="closeModal()">
-            <img id="lightbox-img" src="" alt="Enlarged Photo" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transition-transform duration-300" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Enlarged Photo" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl transition-opacity duration-300" onclick="event.stopPropagation()">
             
-            <!-- Loading Spinner (Shows while high-res loads) -->
+            <!-- Loading Spinner -->
             <div id="lightbox-loader" class="absolute inset-0 flex items-center justify-center -z-10 hidden">
                 <div class="animate-spin rounded-full h-12 w-12 border-4 border-orange-500 border-t-transparent"></div>
             </div>
@@ -187,11 +155,11 @@
 
         <!-- Image Counter -->
         <div class="absolute bottom-6 text-white/80 font-medium tracking-widest text-sm bg-black/50 px-4 py-2 rounded-full backdrop-blur-md">
-            <span id="img-counter">1</span> / <span id="total-imgs">12</span>
+            <span id="img-counter">1</span> / <span id="total-imgs">15</span>
         </div>
     </div>
 
-    <!-- Footer (Preserved from Reference) -->
+    <!-- Footer -->
     <footer class="bg-gray-900 text-white py-12 border-t-4 border-blue-900">
         <div class="max-w-7xl mx-auto px-4 flex flex-col items-center text-center">
             <h4 class="text-xl font-bold mb-4">Bundi Medical Student Association (BMSA)</h4>
@@ -204,7 +172,49 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // Smooth Scrolling for Anchors
+        // Complete list of gallery photo URLs (4 newly added photos placed at the top)
+        const photoUrls = [
+            "https://gmcbundi.in/IMG-20261118-WA0019.jpg",
+            "https://gmcbundi.in/IMG-20261118-WA0020.jpg",
+            "https://gmcbundi.in/IMG-20261118-WA0021.jpg",
+            "https://gmcbundi.in/IMG-20261118-WA0022.jpg",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_200316%20(1).heic",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_234215.jpg",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_211212.heic",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_211200.heic",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210814.heic",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210802.jpg",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210741%20(1).heic",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_210814.jpg",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_201133.jpg",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_195801.heic",
+            "https://wsrv.nl/?url=https://www.gmcbundi.in/20261030_195438.heic"
+        ];
+
+        // Render gallery cards dynamically into the grid
+        function renderGallery() {
+            const grid = document.getElementById('photo-grid');
+            if (!grid) return;
+
+            grid.innerHTML = photoUrls.map((url, index) => `
+                <div class="gallery-card group relative bg-white rounded-2xl overflow-hidden cursor-pointer shadow-sm border border-gray-100 aspect-square" onclick="openModal(${index})">
+                    <div class="absolute inset-0 bg-gray-200 animate-pulse -z-10"></div>
+                    <img src="${url}" 
+                         alt="Diwali Celebration Photo ${index + 1}" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x600/ea580c/ffffff?text=Photo+${index + 1}';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
+                        <span class="text-white text-sm font-medium bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm">Click to expand</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize gallery on page load
+        renderGallery();
+
+        // Smooth Scrolling for Anchor Links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 const targetId = this.getAttribute('href');
@@ -218,7 +228,7 @@
             });
         });
 
-        // Lightbox Logic
+        // Lightbox State & DOM Elements
         let currentIndex = 0;
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
@@ -232,21 +242,22 @@
             currentIndex = index;
             updateLightboxImage();
             
-            // Show modal
             lightbox.classList.remove('hidden');
-            // Trigger reflow for transition
+            lightbox.classList.add('flex');
+            // Trigger reflow for smooth opacity transition
             void lightbox.offsetWidth;
             lightbox.classList.remove('opacity-0');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
             lightbox.classList.add('opacity-0');
             setTimeout(() => {
                 lightbox.classList.add('hidden');
-                lightboxImg.src = ""; // Clear image
-                document.body.style.overflow = ''; // Restore scrolling
-            }, 300); // match transition duration
+                lightbox.classList.remove('flex');
+                lightboxImg.src = "";
+                document.body.style.overflow = '';
+            }, 300);
         }
 
         function updateLightboxImage() {
@@ -257,19 +268,25 @@
                 loader.classList.add('hidden');
                 lightboxImg.style.opacity = '1';
             };
+
+            lightboxImg.onerror = () => {
+                loader.classList.add('hidden');
+                lightboxImg.src = `https://placehold.co/800x600/ea580c/ffffff?text=Photo+${currentIndex + 1}`;
+                lightboxImg.style.opacity = '1';
+            };
             
             lightboxImg.src = photoUrls[currentIndex];
             imgCounter.textContent = currentIndex + 1;
         }
 
         function prevImage(event) {
-            event.stopPropagation();
+            if (event) event.stopPropagation();
             currentIndex = (currentIndex - 1 + photoUrls.length) % photoUrls.length;
             updateLightboxImage();
         }
 
         function nextImage(event) {
-            event.stopPropagation();
+            if (event) event.stopPropagation();
             currentIndex = (currentIndex + 1) % photoUrls.length;
             updateLightboxImage();
         }
@@ -278,10 +295,30 @@
         document.addEventListener('keydown', (e) => {
             if (!lightbox.classList.contains('hidden')) {
                 if (e.key === 'Escape') closeModal();
-                if (e.key === 'ArrowLeft') prevImage(new Event('click'));
-                if (e.key === 'ArrowRight') nextImage(new Event('click'));
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'ArrowRight') nextImage();
             }
         });
+
+        // Touch Swipe Support for Mobile Lightbox
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        lightbox.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            if (Math.abs(swipeDistance) > 50) {
+                if (swipeDistance > 0) {
+                    prevImage();
+                } else {
+                    nextImage();
+                }
+            }
+        }, { passive: true });
     </script>
 </body>
 </html>
